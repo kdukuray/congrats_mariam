@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To My Sister — With Love</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E" />
+    <style>
+        /* =========================================================
+           THEME TOKENS — tweak these to quickly reskin the page
+           ========================================================= */
+        :root {
+            --bg: #fff1f2;         /* base background */
+            --bg-accent: #ffe4e6;  /* subtle gradient accent */
+            --ink: #4a1d2f;        /* primary text color */
+            --muted: #7a4556;      /* secondary/low-emphasis text */
+            --primary: #e11d48;    /* brand accent (buttons, lines) */
+            --primary-2: #fb7185;  /* lighter accent (gradients) */
+            --card: #ffffff;       /* card surfaces */
+            --ring: rgba(225, 29, 72, .35); /* focus ring */
+            --shadow: 0 8px 24px rgba(225, 29, 72, .12); /* card shadow */
+        }
+
+        /* =========================================
+           GLOBAL RESET + BASE (mobile-first)
+           ========================================= */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 600px at 50% -100px, var(--bg-accent), transparent 60%),
+                linear-gradient(180deg, var(--bg), var(--bg-accent));
+            letter-spacing: .2px;
+        }
+
+        /* ============================
+           LAYOUT WRAPPER + HEADER
+           ============================ */
+        .wrap {
+            max-width: 680px;              /* comfortable mobile/tablet width */
+            margin: 0 auto;
+            padding: 24px 16px 64px;
+        }
+
+        header {
+            text-align: center;
+            padding: 24px 8px 16px;
+        }
+
+        /* ============================
+           TYPOGRAPHY
+           ============================ */
+        .title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: 2rem;
+            line-height: 1.2;
+            margin: 0 0 6px;
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: .95rem;
+            color: var(--muted);
+        }
+
+        /* ============================
+           SMALL ACCENTS
+           ============================ */
+        .hearts {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin: 14px 0 0;
+            opacity: .9;
+        }
+
+        .hearts span {
+            font-size: 18px;
+        }
+
+        /* ============================
+           CARD + MAIN NOTE
+           ============================ */
+        .card {
+            background: var(--card);
+            border-radius: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(225, 29, 72, .08);
+        }
+
+        .main-note {
+            padding: 20px 16px;
+        }
+
+        .main-note p {
+            margin: 0 0 14px;       /* spacing between paragraphs */
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .main-note p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ============================
+           DIVIDER
+           ============================ */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary-2), transparent);
+            margin: 20px 0 14px;
+        }
+
+        /* ============================
+           SECTIONS (grid of moments)
+           ============================ */
+        .sections {
+            display: grid;
+            gap: 14px;
+        }
+
+        .section {
+            padding: 14px;
+        }
+
+        /* Placeholder box for GIFs/images.
+           Replace with an <img> if you prefer, or keep this class as a styled wrapper. */
+        .gif-box {
+            display: block;
+            width: 100%;
+            border-radius: 14px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 640 360%22><rect width=%22640%22 height=%22360%22 rx=%2224%22 ry=%2224%22 fill=%22%23ffe4e6%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Outfit,Arial%22 font-size=%2220%22 fill=%22%237a4556%22>GIF Placeholder</text></svg>') center/cover no-repeat;
+            border: 1px dashed rgba(225, 29, 72, .35);
+        }
+
+        .blurb {
+            margin: 10px 2px 0;
+            font-size: .98rem;
+            line-height: 1.6;
+        }
+
+        /* ============================
+           AUDIO BUTTON + WRAPPER
+           ============================ */
+        .audio-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .audio-btn {
+            appearance: none;
+            border: none;
+            cursor: pointer;
+            outline: none;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, var(--primary), #b8163a);
+            color: #fff;
+            font-weight: 600;
+            font-size: .95rem;
+            box-shadow: 0 6px 16px rgba(225, 29, 72, .35);
+            transition: transform .06s ease;
+        }
+
+        .audio-btn:active {
+            transform: translateY(1px);
+        }
+
+        .audio-btn:focus-visible {
+            box-shadow: 0 0 0 4px var(--ring);
+        }
+
+        /* ============================
+           CAPTIONS + FOOTER
+           ============================ */
+        .caption {
+            margin-top: 6px;
+            color: var(--muted);
+            font-size: .85rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: .8rem;
+        }
+
+        /* ============================
+           RESPONSIVE TWEAKS
+           ============================ */
+        @media (min-width: 680px) {
+            .title {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============================================================
+         HOW TO CUSTOMIZE CONTENT
+         1) Replace the three <p> blocks inside .main-note with your own message.
+         2) For each section GIF, either:
+              - keep the <img> tag and change its src to your media, or
+              - remove the <img> and use a div.gif-box with a CSS background-image.
+         3) For audio sections, swap the <source src> with your file path (e.g., media/track.mp3).
+            The "Play" button will toggle play/pause. Only one audio plays at a time.
+         ============================================================ -->
+
+    <div class="wrap">
+        <header>
+            <h1 class="title">To My Sister — With Love</h1>
+            <p class="subtitle">A little keepsake you can open anytime 💌</p>
+            <div class="hearts" aria-hidden="true">
+                <span>💖</span><span>💞</span><span>💗</span>
+            </div>
+        </header>
+
+        <!-- ============================
+             MAIN MESSAGE
+             ============================ -->
+        <section class="card main-note" id="main-message">
+            <p>
+
+                Bismillah
+                <br />
+                <br />
+
+                First of all … MashaAllah, look at you! One day you’re complaining about childish drama at work, the
+                next day
+                you’re someone’s wife. You kids really grow up so fast 🥲. A little too fast for my liking lol.
+                I guess I have to name my daughter after you now, huh? smh.
+
+                <br /><br />
+
+                May Allah bless this marriage with endless love, patience, and barakah. May He make you and your husband
+                the coolness of each other’s eyes, protect you both from every harm, and guide you to grow together in
+                faith and happiness. May your home always be filled with laughter, mercy, and just enough chaos to keep
+                life interesting
+
+                <br /><br />
+                I pray Allah makes this union better than you ever imagined, and that it’s not just a “honeymoon phase,”
+                but a lifelong “honey-every-single-day” phase (corny asl i know i know, idga**** lmao). May you be best
+                friends, partners in crime (halal crime,
+                of course), and each other’s biggest supporters in dunya and akhirah.
+                <br /><br />
+
+                Also, please don’t forget your family now that you have a husband. Ever since yall started talking, I've
+                noticed that you call and pick up my calls less often and if that trend continues, I'm afraid we are
+                going to have some serious problems 😤. <br />Just kidding(I'm not), but seriously, I hope you always
+                make time for us because family is everything!
+
+                <br /><br />
+                Anyway, let me end this "loving BIG brother"(emphasis on "BIG" because i think you be forgetting that I'm
+                older than you) stuff here before it goes over your head and you forget that I'm a real skreet n*gga. To
+                make sure i keep things balanced and you don't get too happy,
+                The rest of this site is going to be me being childish asllll. Enjoy....
+            </p>
+
+        </section>
+
+        <div class="divider" role="separator" aria-label="divider"></div>
+
+        <!-- ============================
+             MOMENTS (6 alternating sections)
+             ============================ -->
+        <div class="sections" id="moments">
+
+            <!-- Section 1 — GIF + text -->
+            <section class="card section">
+                <img src="images/happy.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">Me realizing that I am officially your uncle.</p>
+                <p class="caption">You did say that somehow Mami and Haidara are related. I think you said
+                    Haidara's grandma is like Mami's cousin or something like that, which technically makes me your
+                    uncle :) </p>
+
+            </section>
+
+            <!-- Section 2 — GIF + text + audio -->
+            <section class="card section">
+                <img src="images/chill_guy.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+                <p class="blurb">I made yall a song with AI lmao (in my past life, I used to make music (I was a rapper)) but now white people music is more of my vibe so enjoy...</p>
+                <div class="audio-wrap">
+                    <button class="audio-btn" data-audio="audio-1" aria-label="Play audio 1">▶︎ Play</button>
+                    <audio id="audio-1">
+                        <source src="media/Mariam & Iddriss_2025-08-10T23_39_33.mp3" type="audio/mpeg" />
+                    </audio>
+                </div>
+            </section>
+
+
+            <!-- Section 3 — GIF + text -->
+            <section class="card section">
+                <img src="images/waiting.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">It's about damn time!</p>
+                <p class="caption">Me Babanu and Maminu been tryna kick you out the house for forever gang! Took you
+                    long emough :|</p>
+            </section>
+
+
+            <!-- Section 4 — GIF + text -->
+            <section class="card section">
+                <img src="images/uokq.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">Me going to check up on Iddriss every month to make sure he's okay, i know how frustrating it can be to deal with my sister 🥲</p>
+                <p class="caption">May Allah bless him with strength, he'll need it!</p>
+            </section>
+
+            <!-- Section 5 — GIF + text -->
+            <section class="card section">
+                <img src="images/sad.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">How life feels now that you've abadoned me and I'm the family's last standing unmarroed '98 baby :(</p>
+                <p class="caption">I thought we we were supposed to stay single and be the  cool, rich uncle and aunt</p>
+            </section>
+
+            <!-- Section 6 — GIF + text -->
+            <section class="card section">
+                <img src="images/crying.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">Realizing that I have to tell my wife that I'm naming my daughter after you because "I love my sister so dearly" (🤢) because i can't tell her it's because I lost a bet 😭</p>
+                <p class="caption">This stays between us 😑</p>
+            </section>
+
+            <!-- Section 7 — GIF + text (closing) -->
+            <section class="card section">
+                <img src="images/love.GIF" alt="You two laughing at the reception" class="gif-box" loading="lazy"
+                    style="object-fit:cover;" />
+
+                <p class="blurb">All Jokes Aside May Allah bless you both!!!!!!</p>
+
+            </section>
+
+          
+        </div>
+
+        <footer>
+            Made with ❤️ for my sister.<br/>
+            (Don't get it twisted, this was my facial expression the whole time that I was writing this: 🤢)
+        </footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // AUDIO PLAYBACK HANDLING
+        // - Toggles play/pause for the clicked button.
+        // - Ensures only one <audio> plays at a time.
+        // - Keeps button labels in sync with actual playback state.
+        // ============================================================
+
+        // Cache button nodes and a helper to collect all <audio> elements
+        const buttons = document.querySelectorAll('.audio-btn');
+        const allAudios = () => Array.from(document.querySelectorAll('audio'));
+
+        // Pause all other audio elements, and reset labels back to "Play"
+        function pauseOthers(except) {
+            allAudios().forEach(a => { if (a !== except) { a.pause(); a.currentTime = a.currentTime; } });
+            document.querySelectorAll('.audio-btn').forEach(btn => btn.textContent = '▶︎ Play');
+        }
+
+        // Click handler: toggle the associated audio element by id
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-audio');
+                const audio = document.getElementById(id);
+                if (!audio) return;
+                if (audio.paused) {
+                    pauseOthers(audio);
+                    audio.play();
+                    btn.textContent = '⏸︎ Pause';
+                } else {
+                    audio.pause();
+                    btn.textContent = '▶︎ Play';
+                }
+            });
+        });
+
+        // Keep UI labels accurate if playback changes outside our buttons
+        // (e.g., native controls, OS lockscreen, or autoplay end)
+        allAudios().forEach(a => {
+            a.addEventListener('ended', () => {
+                document.querySelectorAll(`[data-audio="${a.id}"]`).forEach(btn => btn.textContent = '▶︎ Play');
+            });
+            a.addEventListener('pause', () => {
+                document.querySelectorAll(`[data-audio="${a.id}"]`).forEach(btn => btn.textContent = '▶︎ Play');
+            });
+            a.addEventListener('play', () => {
+                pauseOthers(a);
+                document.querySelectorAll(`[data-audio="${a.id}"]`).forEach(btn => btn.textContent = '⏸︎ Pause');
+            });
+        });
+    </script>
+</body>
+
+</html>
